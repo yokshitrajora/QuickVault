@@ -179,7 +179,6 @@ export function EditItemModal({ item, isOpen, onClose, onSaved }) {
                     placeholder="Write markdown notes here..."
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    required
                   />
                 ) : (
                   <div className="note-editor-preview">

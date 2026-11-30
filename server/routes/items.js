@@ -121,10 +121,13 @@ router.patch('/:id', async (req, res) => {
           })
         )
       );
-      await prisma.itemTag.createMany({
-        data: tagRecords.map((tag) => ({ itemId: req.params.id, tagId: tag.id })),
-        skipDuplicates: true,
-      });
+      for (const tag of tagRecords) {
+        await prisma.itemTag.upsert({
+          where: { itemId_tagId: { itemId: req.params.id, tagId: tag.id } },
+          update: {},
+          create: { itemId: req.params.id, tagId: tag.id },
+        });
+      }
     }
 
     const updated = await prisma.item.update({
